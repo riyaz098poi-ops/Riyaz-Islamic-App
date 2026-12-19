@@ -1,1 +1,78 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riyaz Islamic App</title>
+<style>
+body {
+  margin: 0;
+  background: #073b2d;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+header {
+  background: #05291f;
+  padding: 25px;
+  font-size: 25px;
+}
+.card {
+  background: white;
+  color: #073b2d;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 15px;
+}
+button {
+  background: #087b54;
+  color: white;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  margin: 5px;
+}
+</style>
+</head>
+<body>
+
+<header>☪ Riyaz Islamic App</header>
+
+<div class="card">
+<h2>Assalamu Alaikum</h2>
+<p>Welcome to Riyaz Islamic App</p>
+</div>
+
+<div class="card">
+<h2>📿 Tasbeeh Counter</h2>
+<h1 id="count">0</h1>
+<button onclick="add()">Count +1</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+<div class="card">
+<h2>🤲 Daily Dua</h2>
+<p>رَبِّ زِدْنِي عِلْمًا</p>
+<p>Rabbi zidni ilma</p>
+<p>ऐ मेरे रब! मेरे ज्ञान में वृद्धि कर।</p>
+</div>
+
+<script>
+let count = 0;
+
+function add() {
+ count++;
+ document.getElementById("count").innerText = count;
+}
+
+function reset() {
+ count = 0;
+ document.getElementById("count").innerText = count;
+}
+</script>
+
+</body>
+</html>
+
