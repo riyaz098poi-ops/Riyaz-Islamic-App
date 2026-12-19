@@ -6,34 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riyaz Islamic App</title>
 <style>
-body {
-  margin: 0;
-  background: #073b2d;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-}
-header {
-  background: #05291f;
-  padding: 25px;
-  font-size: 25px;
-}
-.card {
-  background: white;
-  color: #073b2d;
-  margin: 20px;
-  padding: 20px;
-  border-radius: 15px;
-}
-button {
-  background: #087b54;
-  color: white;
-  padding: 14px 25px;
-  border: none;
-  border-radius: 10px;
-  font-size: 18px;
-  margin: 5px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#073b2d;color:white;font-family:Arial;text-align:center}
+header{background:#05291f;padding:22px;font-size:25px;font-weight:bold}
+h2{color:#087b54}
+.card{background:white;color:#073b2d;margin:15px;padding:18px;border-radius:15px}
+button{background:#087b54;color:white;padding:12px 18px;border:0;border-radius:9px;font-size:16px;margin:5px}
+a{color:#087b54;font-weight:bold}
+.prayer{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px}
+.arabic{font-size:25px;line-height:1.8}
+footer{padding:20px;color:#ddd}
 </style>
 </head>
 <body>
@@ -41,38 +23,95 @@ button {
 <header>☪ Riyaz Islamic App</header>
 
 <div class="card">
-<h2>Assalamu Alaikum</h2>
-<p>Welcome to Riyaz Islamic App</p>
+<h2>السلام عليكم</h2>
+<h3>Assalamu Alaikum</h3>
+<p>आपका इस्लामिक ऐप में स्वागत है।</p>
 </div>
 
 <div class="card">
-<h2>📿 Tasbeeh Counter</h2>
-<h1 id="count">0</h1>
-<button onclick="add()">Count +1</button>
-<button onclick="reset()">Reset</button>
+<h2>🕌 नमाज़ का समय</h2>
+<p>भद्रक, ओडिशा</p>
+<div id="prayers">नमाज़ का समय लोड हो रहा है...</div>
+<p id="date"></p>
 </div>
 
 <div class="card">
-<h2>🤲 Daily Dua</h2>
-<p>رَبِّ زِدْنِي عِلْمًا</p>
+<h2>📖 कुरान शरीफ</h2>
+<p>कुरान पढ़ने के लिए नीचे दबाएँ।</p>
+<a href="https://quran.com/" target="_blank">कुरान शरीफ खोलें</a>
+</div>
+
+<div class="card">
+<h2>🤲 रोज़ाना दुआ</h2>
+<p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
 <p>Rabbi zidni ilma</p>
 <p>ऐ मेरे रब! मेरे ज्ञान में वृद्धि कर।</p>
+<hr>
+<p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</p>
+<p>Rabbana atina fid-dunya hasanah</p>
 </div>
 
+<div class="card">
+<h2>📿 तस्बीह काउंटर</h2>
+<h1 id="count">0</h1>
+<button onclick="add()">गिनती +1</button>
+<button onclick="reset()">रीसेट</button>
+</div>
+
+<div class="card">
+<h2>🔊 अज़ान सुनें</h2>
+<p>अज़ान सुनने के लिए दबाएँ।</p>
+<button onclick="window.open('https://www.youtube.com/results?search_query=beautiful+azan+audio','_blank')">
+अज़ान चलाएँ
+</button>
+</div>
+
+<footer>© Riyaz Islamic App</footer>
+
 <script>
-let count = 0;
-
-function add() {
+let count=0;
+function add(){
  count++;
- document.getElementById("count").innerText = count;
+ document.getElementById("count").innerText=count;
+}
+function reset(){
+ count=0;
+ document.getElementById("count").innerText=count;
 }
 
-function reset() {
- count = 0;
- document.getElementById("count").innerText = count;
+document.getElementById("date").innerText =
+"आज की तारीख: "+new Date().toLocaleDateString("hi-IN");
+
+async function loadPrayerTimes(){
+ const box=document.getElementById("prayers");
+ try{
+  const response=await fetch(
+   "https://api.aladhan.com/v1/timingsByCity?city=Bhadrak&country=India&method=1"
+  );
+  const result=await response.json();
+  if(result.code!==200) throw new Error("No data");
+  const t=result.data.timings;
+  const names={
+   Fajr:"फज्र",
+   Sunrise:"सूर्योदय",
+   Dhuhr:"ज़ुहर",
+   Asr:"असर",
+   Maghrib:"मग़रिब",
+   Isha:"इशा"
+  };
+  box.innerHTML="";
+  Object.keys(names).forEach(key=>{
+   box.innerHTML+=
+   '<div class="prayer"><b>'+names[key]+'</b><span>'+t[key]+'</span></div>';
+  });
+ }catch(e){
+  box.innerText="नमाज़ का समय पाने के लिए इंटरनेट चालू करें।";
+ }
 }
+loadPrayerTimes();
 </script>
 
 </body>
 </html>
+
 
