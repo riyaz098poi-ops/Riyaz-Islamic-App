@@ -3,115 +3,299 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b2d">
 <title>Riyaz Islamic App</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#073b2d;color:white;font-family:Arial;text-align:center}
-header{background:#05291f;padding:22px;font-size:25px;font-weight:bold}
-h2{color:#087b54}
-.card{background:white;color:#073b2d;margin:15px;padding:18px;border-radius:15px}
-button{background:#087b54;color:white;padding:12px 18px;border:0;border-radius:9px;font-size:16px;margin:5px}
+body{margin:0;background:#eef5ef;color:#183b2d;font-family:Arial,sans-serif}
+header{background:#073b2d;color:white;text-align:center;padding:25px 12px}
+header h1{margin:5px;font-size:27px}
+header p{margin:5px}
+nav{display:flex;gap:7px;overflow-x:auto;background:#05291f;padding:10px}
+nav button{white-space:nowrap}
+button{border:0;background:#087b54;color:white;padding:11px 15px;border-radius:10px;font-size:15px;cursor:pointer}
+nav button{background:#176448}
+main{max-width:700px;margin:auto;padding:12px}
+section{display:none}
+section.active{display:block}
+.card{background:white;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 9px #0001}
+h2{color:#087b54;margin-top:5px}
+.arabic{font-size:27px;line-height:1.9;text-align:center}
+.center{text-align:center}
+.big{font-size:42px;font-weight:bold}
+.row{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #ddd}
+input,select{padding:11px;border:1px solid #bbb;border-radius:8px;font-size:16px;max-width:100%}
+.name{padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
+.name span:first-child{font-size:23px}
+.small{font-size:13px;color:#667}
 a{color:#087b54;font-weight:bold}
-.prayer{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px}
-.arabic{font-size:25px;line-height:1.8}
-footer{padding:20px;color:#ddd}
+footer{text-align:center;padding:20px;background:#05291f;color:white;margin-top:20px}
 </style>
 </head>
 <body>
+<header>
+<h1>☪ Riyaz Islamic App</h1>
+<p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<p>आपका इस्लामिक ऐप में स्वागत है</p>
+</header>
 
-<header>☪ Riyaz Islamic App</header>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('prayer')">🕌 नमाज़</button>
+<button onclick="show('quran')">📖 कुरान</button>
+<button onclick="show('tasbeeh')">📿 तस्बीह</button>
+<button onclick="show('dua')">🤲 दुआ</button>
+<button onclick="show('names')">💚 99 नाम</button>
+<button onclick="show('calendar')">📅 कैलेंडर</button>
+<button onclick="show('qibla')">🧭 क़िबला</button>
+</nav>
 
-<div class="card">
+<main>
+<section id="home" class="active">
+<div class="card center">
 <h2>السلام عليكم</h2>
 <h3>Assalamu Alaikum</h3>
-<p>आपका इस्लामिक ऐप में स्वागत है।</p>
+<p>अल्लाह हमें नेक रास्ते पर चलने की तौफीक़ दे। आमीन।</p>
 </div>
+<div class="card">
+<h2>🕌 आज के नमाज़ के समय</h2>
+<p id="homeTimes">समय लोड हो रहा है...</p>
+<button onclick="show('prayer')">पूरे समय देखें</button>
+</div>
+<div class="card center">
+<h2>📿 आज का ज़िक्र</h2>
+<p class="arabic">سُبْحَانَ اللَّهِ</p>
+<p>सुब्हानल्लाह</p>
+</div>
+<div class="card">
+<h2>📅 आज की तारीख</h2>
+<p id="today"></p>
+<p id="hijri"></p>
+</div>
+</section>
 
+<section id="prayer">
 <div class="card">
 <h2>🕌 नमाज़ का समय</h2>
-<p>भद्रक, ओडिशा</p>
-<div id="prayers">नमाज़ का समय लोड हो रहा है...</div>
-<p id="date"></p>
+<p>भद्रक, ओडिशा, भारत</p>
+<div id="prayerTimes">इंटरनेट से समय लोड हो रहा है...</div>
+<p class="small">समय गणना के तरीके और स्थानीय मस्जिद के समय में अंतर हो सकता है।</p>
+<button onclick="loadPrayer()">समय Refresh करें</button>
 </div>
-
 <div class="card">
+<h2>🔔 नमाज़ नोटिफिकेशन</h2>
+<p>नोटिफिकेशन की अनुमति दें। यह रिमाइंडर तभी काम करेगा जब ऐप/पेज खुला रहेगा।</p>
+<button onclick="enableNotifications()">नोटिफिकेशन चालू करें</button>
+<p id="notifyStatus" class="small"></p>
+</div>
+</section>
+
+<section id="quran">
+<div class="card center">
 <h2>📖 कुरान शरीफ</h2>
-<p>कुरान पढ़ने के लिए नीचे दबाएँ।</p>
-<a href="https://quran.com/" target="_blank">कुरान शरीफ खोलें</a>
+<p class="arabic">الْقُرْآنُ الْكَرِيمُ</p>
+<p>कुरान पढ़ने और सुनने के लिए:</p>
+<p><a href="https://quran.com/" target="_blank">Quran.com खोलें</a></p>
+<p><a href="https://quran.com/1" target="_blank">सूरह अल-फ़ातिहा पढ़ें</a></p>
+<p><a href="https://quran.com/36" target="_blank">सूरह यासीन पढ़ें</a></p>
 </div>
+</section>
 
+<section id="tasbeeh">
+<div class="card center">
+<h2>📿 डिजिटल तस्बीह</h2>
+<p id="zikr" class="arabic">سُبْحَانَ اللَّهِ</p>
+<select id="zikrSelect" onchange="changeZikr()">
+<option value="سُبْحَانَ اللَّهِ|सुब्हानल्लाह">सुब्हानल्लाह</option>
+<option value="الْحَمْدُ لِلَّهِ|अल्हम्दुलिल्लाह">अल्हम्दुलिल्लाह</option>
+<option value="اللَّهُ أَكْبَرُ|अल्लाहु अकबर">अल्लाहु अकबर</option>
+<option value="أَسْتَغْفِرُ اللَّهَ|अस्तग़फिरुल्लाह">अस्तग़फिरुल्लाह</option>
+<option value="لَا إِلَٰهَ إِلَّا اللَّهُ|ला इलाहा इल्लल्लाह">ला इलाहा इल्लल्लाह</option>
+</select>
+<p id="zikrHindi">सुब्हानल्लाह</p>
+<div class="big" id="count">0</div>
+<button onclick="addCount()">गिनती +1</button>
+<button onclick="resetCount()">रीसेट</button>
+<p class="small">गिनती इसी पेज पर बनी रहती है; पेज बंद करने पर रीसेट हो सकती है।</p>
+</div>
+</section>
+
+<section id="dua">
 <div class="card">
-<h2>🤲 रोज़ाना दुआ</h2>
+<h2>🤲 इल्म की दुआ</h2>
 <p class="arabic">رَبِّ زِدْنِي عِلْمًا</p>
 <p>Rabbi zidni ilma</p>
 <p>ऐ मेरे रब! मेरे ज्ञान में वृद्धि कर।</p>
-<hr>
-<p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</p>
-<p>Rabbana atina fid-dunya hasanah</p>
 </div>
-
 <div class="card">
-<h2>📿 तस्बीह काउंटर</h2>
-<h1 id="count">0</h1>
-<button onclick="add()">गिनती +1</button>
-<button onclick="reset()">रीसेट</button>
+<h2>🤲 दुनिया और आख़िरत की भलाई</h2>
+<p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+<p>Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.</p>
 </div>
-
 <div class="card">
-<h2>🔊 अज़ान सुनें</h2>
-<p>अज़ान सुनने के लिए दबाएँ।</p>
-<button onclick="window.open('https://www.youtube.com/results?search_query=beautiful+azan+audio','_blank')">
-अज़ान चलाएँ
-</button>
+<h2>🤲 माफ़ी की दुआ</h2>
+<p class="arabic">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا</p>
+<p>Rabbana zalamna anfusana.</p>
 </div>
+</section>
 
-<footer>© Riyaz Islamic App</footer>
+<section id="names">
+<div class="card">
+<h2>💚 अल्लाह के 99 नाम</h2>
+<p>अस्मा-उल-हुस्ना</p>
+<input id="nameSearch" placeholder="नाम खोजें..." oninput="searchNames()">
+<div id="namesList"></div>
+</div>
+</section>
+
+<section id="calendar">
+<div class="card">
+<h2>📅 इस्लामिक कैलेंडर</h2>
+<p id="calendarHijri">हिजरी तारीख लोड हो रही है...</p>
+<p id="gregorian"></p>
+</div>
+<div class="card">
+<h2>🌙 रमज़ान कैलेंडर</h2>
+<p>रमज़ान के रोज़ा और इफ्तार के समय देखने के लिए:</p>
+<a href="https://www.islamicfinder.org/ramadan-calendar/" target="_blank">रमज़ान कैलेंडर खोलें</a>
+<p class="small">रमज़ान की तारीख चाँद दिखने के अनुसार बदल सकती है।</p>
+</div>
+</section>
+
+<section id="qibla">
+<div class="card center">
+<h2>🧭 क़िबला दिशा</h2>
+<p>क़िबला दिशा जानने के लिए लोकेशन की अनुमति दें।</p>
+<button onclick="findQibla()">मेरी क़िबला दिशा पता करें</button>
+<div class="big" id="qiblaDirection">🧭</div>
+<p id="qiblaText">दिशा अभी पता नहीं चली है।</p>
+<p class="small">फोन के कम्पास की सटीकता और आसपास के चुंबकीय प्रभाव से दिशा प्रभावित हो सकती है।</p>
+</div>
+</section>
+</main>
+
+<footer>☪ Riyaz Islamic App<br>अल्लाह हम सब पर रहमत फरमाए। आमीन।</footer>
 
 <script>
-let count=0;
-function add(){
- count++;
- document.getElementById("count").innerText=count;
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
 }
-function reset(){
- count=0;
- document.getElementById("count").innerText=count;
-}
+document.getElementById("today").innerText=new Date().toLocaleDateString("hi-IN",{dateStyle:"full"});
+document.getElementById("gregorian").innerText="ईस्वी तारीख: "+new Date().toLocaleDateString("hi-IN");
 
-document.getElementById("date").innerText =
-"आज की तारीख: "+new Date().toLocaleDateString("hi-IN");
-
-async function loadPrayerTimes(){
- const box=document.getElementById("prayers");
+let prayerData=null;
+async function loadPrayer(){
+ const box=document.getElementById("prayerTimes");
+ box.innerText="समय लोड हो रहा है...";
  try{
-  const response=await fetch(
-   "https://api.aladhan.com/v1/timingsByCity?city=Bhadrak&country=India&method=1"
-  );
-  const result=await response.json();
-  if(result.code!==200) throw new Error("No data");
-  const t=result.data.timings;
-  const names={
-   Fajr:"फज्र",
-   Sunrise:"सूर्योदय",
-   Dhuhr:"ज़ुहर",
-   Asr:"असर",
-   Maghrib:"मग़रिब",
-   Isha:"इशा"
-  };
-  box.innerHTML="";
-  Object.keys(names).forEach(key=>{
-   box.innerHTML+=
-   '<div class="prayer"><b>'+names[key]+'</b><span>'+t[key]+'</span></div>';
-  });
+  const r=await fetch("https://api.aladhan.com/v1/timingsByCity?city=Bhadrak&country=India&method=1");
+  const j=await r.json();
+  if(j.code!==200)throw Error();
+  prayerData=j.data.timings;
+  const names={Fajr:"फज्र",Sunrise:"सूर्योदय",Dhuhr:"ज़ुहर",Asr:"असर",Maghrib:"मग़रिब",Isha:"इशा"};
+  let html="";
+  for(let k in names)html+='<div class="row"><b>'+names[k]+'</b><span>'+prayerData[k]+'</span></div>';
+  box.innerHTML=html;
+  document.getElementById("homeTimes").innerText=
+   "फज्र "+prayerData.Fajr+" | ज़ुहर "+prayerData.Dhuhr+" | असर "+prayerData.Asr+" | मग़रिब "+prayerData.Maghrib+" | इशा "+prayerData.Isha;
+  document.getElementById("hijri").innerText="हिजरी तारीख: "+j.data.date.hijri.date;
+  document.getElementById("calendarHijri").innerText="हिजरी तारीख: "+j.data.date.hijri.date+" ("+j.data.date.hijri.month.en+")";
  }catch(e){
-  box.innerText="नमाज़ का समय पाने के लिए इंटरनेट चालू करें।";
+  box.innerText="समय नहीं मिला। इंटरनेट चालू करके दोबारा कोशिश करें।";
+  document.getElementById("homeTimes").innerText="इंटरनेट से समय लोड नहीं हो पाया।";
  }
 }
-loadPrayerTimes();
-</script>
+loadPrayer();
 
+let count=0;
+function addCount(){count++;document.getElementById("count").innerText=count}
+function resetCount(){count=0;document.getElementById("count").innerText=count}
+function changeZikr(){
+ let v=document.getElementById("zikrSelect").value.split("|");
+ document.getElementById("zikr").innerText=v[0];
+ document.getElementById("zikrHindi").innerText=v[1];
+}
+
+function enableNotifications(){
+ const status=document.getElementById("notifyStatus");
+ if(!("Notification" in window)){status.innerText="इस ब्राउज़र में नोटिफिकेशन उपलब्ध नहीं हैं।";return}
+ Notification.requestPermission().then(p=>{
+  if(p==="granted"){
+   status.innerText="नोटिफिकेशन की अनुमति मिल गई।";
+   new Notification("Riyaz Islamic App",{body:"अल्लाह का ज़िक्र करना न भूलें।"});
+  }else status.innerText="नोटिफिकेशन की अनुमति नहीं मिली।";
+ });
+}
+
+const names=[
+["الرَّحْمَٰنُ","अर-रहमान"],["الرَّحِيمُ","अर-रहीम"],["الْمَلِكُ","अल-मलिक"],
+["الْقُدُّوسُ","अल-कुद्दूस"],["السَّلَامُ","अस-सलाम"],["الْمُؤْمِنُ","अल-मुमिन"],
+["الْمُهَيْمِنُ","अल-मुहैमिन"],["الْعَزِيزُ","अल-अज़ीज़"],["الْجَبَّارُ","अल-जबार"],
+["الْمُتَكَبِّرُ","अल-मुतकब्बिर"],["الْخَالِقُ","अल-खालिक"],["الْبَارِئُ","अल-बारी"],
+["الْمُصَوِّرُ","अल-मुसव्विर"],["الْغَفَّارُ","अल-ग़फ्फार"],["الْقَهَّارُ","अल-कह्हार"],
+["الْوَهَّابُ","अल-वह्हाब"],["الرَّزَّاقُ","अर-रज्जाक"],["الْفَتَّاحُ","अल-फत्ताह"],
+["الْعَلِيمُ","अल-अलीम"],["الْقَابِضُ","अल-काबिद"],["الْبَاسِطُ","अल-बासित"],
+["الْخَافِضُ","अल-खाफिद"],["الرَّافِعُ","अर-राफिअ"],["الْمُعِزُّ","अल-मुइज़्ज़"],
+["الْمُذِلُّ","अल-मुज़िल्ल"],["السَّمِيعُ","अस-समीअ"],["الْبَصِيرُ","अल-बसीर"],
+["الْحَكَمُ","अल-हकम"],["الْعَدْلُ","अल-अदल"],["اللَّطِيفُ","अल-लतीफ"],
+["الْخَبِيرُ","अल-खबीर"],["الْحَلِيمُ","अल-हलीम"],["الْعَظِيمُ","अल-अज़ीम"],
+["الْغَفُورُ","अल-ग़फूर"],["الشَّكُورُ","अश-शकूर"],["الْعَلِيُّ","अल-अली"],
+["الْكَبِيرُ","अल-कबीर"],["الْحَفِيظُ","अल-हफीज़"],["الْمُقِيتُ","अल-मुकीत"],
+["الْحَسِيبُ","अल-हसीब"],["الْجَلِيلُ","अल-जलील"],["الْكَرِيمُ","अल-करीम"],
+["الرَّقِيبُ","अर-रकीब"],["الْمُجِيبُ","अल-मुजीब"],["الْوَاسِعُ","अल-वासी"],
+["الْحَكِيمُ","अल-हकीम"],["الْوَدُودُ","अल-वदूद"],["الْمَجِيدُ","अल-मजीद"],
+["الْبَاعِثُ","अल-बाइस"],["الشَّهِيدُ","अश-शहीद"],["الْحَقُّ","अल-हक़"],
+["الْوَكِيلُ","अल-वकील"],["الْقَوِيُّ","अल-कवी"],["الْمَتِينُ","अल-मतीन"],
+["الْوَلِيُّ","अल-वली"],["الْحَمِيدُ","अल-हमीद"],["الْمُحْصِي","अल-मुहसी"],
+["الْمُبْدِئُ","अल-मुबदिअ"],["الْمُعِيدُ","अल-मुईद"],["الْمُحْيِي","अल-मुहयी"],
+["الْمُمِيتُ","अल-मुमीत"],["الْحَيُّ","अल-हय्य"],["الْقَيُّومُ","अल-कय्यूम"],
+["الْوَاجِدُ","अल-वाजिद"],["الْمَاجِدُ","अल-माजिद"],["الْوَاحِدُ","अल-वाहिद"],
+["الصَّمَدُ","अस-समद"],["الْقَادِرُ","अल-कादिर"],["الْمُقْتَدِرُ","अल-मुक्तदिर"],
+["الْمُقَدِّمُ","अल-मुकद्दिम"],["الْمُؤَخِّرُ","अल-मुअख्खिर"],["الأَوَّلُ","अल-अव्वल"],
+["الآخِرُ","अल-आखिर"],["الظَّاهِرُ","अज़-जाहिर"],["الْبَاطِنُ","अल-बातिन"],
+["الْوَالِي","अल-वाली"],["الْمُتَعَالِي","अल-मुतआली"],["الْبَرُّ","अल-बर्र"],
+["التَّوَّابُ","अत-तव्वाब"],["الْمُنْتَقِمُ","अल-मुन्तकिम"],["العَفُوُّ","अल-अफुव्व"],
+["الرَّؤُوفُ","अर-रऊफ"],["مَالِكُ الْمُلْكِ","मालिकुल-मुल्क"],["ذُو الْجَلَالِ وَالإِكْرَامِ","ज़ुल-जلالि वल-इकराम"],
+["الْمُقْسِطُ","अल-मुक्सित"],["الْجَامِعُ","अल-जामिअ"],["الْغَنِيُّ","अल-ग़नी"],
+["الْمُغْنِي","अल-मुग़नी"],["الْمَانِعُ","अल-मानी"],["الضَّارُّ","अद-दार्र"],
+["النَّافِعُ","अन-नाफिअ"],["النُّورُ","अन-नूर"],["الْهَادِي","अल-हादी"],
+["الْبَدِيعُ","अल-बदीअ"],["الْبَاقِي","अल-बाकी"],["الْوَارِثُ","अल-वारिस"],
+["الرَّشِيدُ","अर-रशीद"],["الصَّبُورُ","अस-सबूर"]
+];
+function renderNames(arr){
+ document.getElementById("namesList").innerHTML=arr.map((n,i)=>
+ '<div class="name"><span>'+n[0]+'</span><span>'+(i+1)+'. '+n[1]+'</span></div>'
+ ).join("");
+}
+function searchNames(){
+ const q=document.getElementById("nameSearch").value.toLowerCase();
+ renderNames(names.filter((n,i)=>n.join(" ").toLowerCase().includes(q)));
+}
+renderNames(names);
+
+function findQibla(){
+ const out=document.getElementById("qiblaText");
+ if(!navigator.geolocation){out.innerText="इस फोन में लोकेशन उपलब्ध नहीं है।";return}
+ out.innerText="लोकेशन पता की जा रही है...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude*Math.PI/180;
+  const lon=pos.coords.longitude*Math.PI/180;
+  const kaabaLat=21.4225*Math.PI/180;
+  const kaabaLon=39.8262*Math.PI/180;
+  const dLon=kaabaLon-lon;
+  const y=Math.sin(dLon);
+  const x=Math.cos(lat)*Math.tan(kaabaLat)-Math.sin(lat)*Math.cos(dLon);
+  let bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  document.getElementById("qiblaDirection").innerText=Math.round(bearing)+"°";
+  out.innerText="उत्तर से घड़ी की दिशा में "+Math.round(bearing)+"° पर क़िबला है। कम्पास से मिलान करें।";
+ },()=>{out.innerText="लोकेशन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें।"},{enableHighAccuracy:true,timeout:15000});
+}
+</script>
 </body>
 </html>
+
 
 
