@@ -1,3 +1,4 @@
+
 package com.riyaz.islamicapp;
 
 import android.app.Activity;
@@ -9,6 +10,7 @@ import android.webkit.WebSettings;
 import android.view.KeyEvent;
 
 public class MainActivity extends Activity {
+
     private WebView webView;
 
     @Override
