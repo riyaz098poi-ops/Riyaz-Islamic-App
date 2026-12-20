@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riyaz Islamic App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f7f2;font-family:Arial;color:#123c2d}
+header{background:#075b40;color:white;text-align:center;padding:25px 10px}
+header h1{margin:5px}
+.container{padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #0001}
+h2{color:#08734e}
+button{background:#08734e;color:white;border:0;padding:12px 18px;border-radius:9px;margin:5px}
+#date{text-align:center}
+footer{text-align:center;padding:20px;color:#567}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌙 Riyaz Islamic App</h1>
+<p>अस्सलामु अलैकुम व रहमतुल्लाह</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🕌 आज की तारीख</h2>
+<p id="date"></p>
+</div>
+
+<div class="card">
+<h2>📿 इस्लामिक कलिमा</h2>
+<p>لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</p>
+<p>ला इलाहा इल्लल्लाह मुहम्मदुर रसूलुल्लाह</p>
+</div>
+
+<div class="card">
+<h2>🤲 दुआ</h2>
+<p>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً</p>
+<p>ऐ हमारे रब! हमें दुनिया और आखिरत में भलाई अता फरमा।</p>
+</div>
+
+<div class="card">
+<h2>📖 कुरआन</h2>
+<p>कुरआन पढ़ें और समझें।</p>
+</div>
+
+<div class="card">
+<h2>📿 तस्बीह काउंटर</h2>
+<h2 id="count">0</h2>
+<button onclick="add()">तस्बीह करें</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+</div>
+
+<footer>Riyaz Islamic App © 2026</footer>
+
+<script>
+document.getElementById("date").innerText =
+new Date().toLocaleDateString("hi-IN");
+
+let count=0;
+function add(){
+count++;
+document.getElementById("count").innerText=count;
+}
+function reset(){
+count=0;
+document.getElementById("count").innerText=count;
+}
+</script>
+
+</body>
+</html>
